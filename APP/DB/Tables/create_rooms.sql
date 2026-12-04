@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    property_id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    monthly_rent DECIMAL(8, 2) NOT NULL,
+    has_private_bathroom BOOLEAN NOT NULL DEFAULT FALSE,
+    status ENUM('AVAILABLE', 'OCCUPIED', 'MAINTENANCE') NOT NULL DEFAULT 'AVAILABLE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (property_id) REFERENCES properties(id)
+);
